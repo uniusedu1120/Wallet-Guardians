@@ -1,0 +1,10 @@
+# Render에서 New → Blueprint로 이 저장소를 고르면 그대로 만들어진다
+services:
+  - type: web
+    name: wallet-guardians
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /health

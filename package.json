@@ -1,0 +1,9 @@
+{
+  "name": "wallet-guardians",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WALLET GUARDIANS - 3D 금융교육 게임 (1~4인)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
