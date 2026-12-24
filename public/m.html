@@ -12,20 +12,24 @@
 <meta name="apple-mobile-web-app-title" content="지갑수호대">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0c2433">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c2433;overscroll-behavior:none}#box{position:fixed;top:env(safe-area-inset-top);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left)}iframe{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0}</style>
+<style>html,body{margin:0;overflow:hidden;background:#0c2433;overscroll-behavior:none;touch-action:none}html{height:100%}#box{position:absolute;left:0;top:0;overflow:hidden}#pr{position:absolute;visibility:hidden;width:0;height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}iframe{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0}</style>
 <script>if (!matchMedia('(pointer: coarse)').matches) location.replace('./'); addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; if (window.__onbip) window.__onbip(); });</script>
 </head>
 <body>
-<div id="box"></div>
+<div id="pr"></div><div id="box"></div>
 <script>
 /* 폰 전용 틀: 아이폰은 가로 고정을 지원하지 않아서, 세로로 들면 게임 화면을 90도 돌려 항상 가로로 보여준다 */
 const box = document.getElementById('box'), f = document.createElement('iframe'); f.title = 'WALLET GUARDIANS'; f.allow = 'autoplay; fullscreen; clipboard-write'; f.src = './'; box.appendChild(f);
 const upright = () => { const t = screen.orientation && screen.orientation.type; return t ? t.startsWith('portrait') : 'orientation' in window ? window.orientation % 180 === 0 : innerHeight > innerWidth; };
-let was = null;
+const app = navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches, pr = document.getElementById('pr'); let was = null;
 function fit() {
-  const p = upright(), w = box.clientWidth, h = box.clientHeight; let typing = false; try { typing = /INPUT/.test(f.contentDocument.activeElement.tagName); } catch (e) { }
+  const p = upright(); let typing = false; try { typing = /INPUT/.test(f.contentDocument.activeElement.tagName); } catch (e) { }
   if (typing && was === p) return; // 키보드가 올라와 화면이 줄어든 동안은 크기를 바꾸지 않는다
-  was = p; f.style.width = (p ? h : w) + 'px'; f.style.height = (p ? w : h) + 'px'; f.style.transform = p ? `translateX(${w}px) rotate(90deg)` : ''; scrollTo(0, 0);
+  was = p; const w = innerWidth, h = app ? Math.max(innerHeight, pr.offsetHeight, navigator.standalone ? p ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height) : 0) : innerHeight; // 아이폰에 설치해서 열면 innerHeight가 시계 높이만큼 작게 나온다
+  document.documentElement.style.height = document.body.style.height = box.style.height = h + 'px'; box.style.width = w + 'px';
+  f.style.width = (p ? h : w) + 'px'; f.style.height = (p ? w : h) + 'px'; f.style.transform = p ? `translateX(${w}px) rotate(90deg)` : ''; scrollTo(0, 0);
+  // 카메라 구멍·홈 막대 여백도 돌린 방향에 맞게 게임에 알려준다 (게임 왼쪽 = 폰 위쪽)
+  const c = getComputedStyle(pr), i = ['Top', 'Right', 'Bottom', 'Left'].map(k => c['padding' + k]), o = p ? [i[1], i[2], i[3], i[0]] : i; try { ['top', 'right', 'bottom', 'left'].forEach((k, n) => f.contentDocument.documentElement.style.setProperty('--sa-' + k, o[n])); } catch (e) { }
 }
 fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => { fit(); setTimeout(fit, 350); }); if (screen.orientation) screen.orientation.addEventListener('change', () => setTimeout(fit, 120)); f.addEventListener('load', () => { fit(); f.contentWindow.addEventListener('focusout', () => setTimeout(fit, 300)); });
 </script>
