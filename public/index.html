@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>try { if (top === self && matchMedia("(pointer: coarse)").matches) location.replace("m.html"); } catch (e) { }</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -239,6 +240,7 @@ h2,h3,#play,#btnHow,#lp label,.pn b,#combo,#bName,#wt,#rTitle,#rBtns button,.mCl
 @media(max-height:520px){#co{padding:8px}#coBox{padding:14px 20px 16px}.coT{margin-bottom:10px}.coT h3{font-size:22px}#co #coMode button{height:190px}#coMode img{height:120px}#coMode span img{height:104px;width:56px}.seat{padding:8px 4px}.seat img{height:92px}#co .coB{margin-top:12px}#co label,#co .lb{margin:8px 0 5px}#rmTitle{height:46px}#coState{margin:16px 0}}
 #co #coMode button{justify-content:center;gap:12px;height:220px}#coMode svg{width:min(190px,88%);height:auto}@media(max-width:620px){#co #coMode button{height:170px}}@media(max-height:520px){#co #coMode button{height:180px;gap:6px}#coMode svg{width:min(165px,80%)}}
 #aknob{transition:transform .08s}#aim.on #aknob{transform:scale(.88)}
+#rot{display:none;position:fixed;inset:0;z-index:999;background:#0c2433;place-content:center;justify-items:center;gap:18px;font-size:22px}#rot svg{width:120px}@media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 #btnInst{display:none;width:100%;height:46px;margin-top:4px;border:0;background:none;color:#9fd8e6;font:800 23px "WG",sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}#btnInst:hover,#btnInst:focus-visible{color:#fff;outline:0}#instL{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#instL li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:#0a2c42;font-size:17px;line-height:1.4;word-break:keep-all}#instL i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#ffcf3d;color:#14303f}#instL svg{width:26px;height:26px}
 </style>
 </head>
@@ -265,7 +267,7 @@ h2,h3,#play,#btnHow,#lp label,.pn b,#combo,#bName,#wt,#rTitle,#rBtns button,.mCl
   <div id="boss" class="panel hide"><div id="bBar"><i id="bGhost"></i><i id="bHp"></i></div><div class="row"><span id="bName"></span><span id="bRound"></span></div></div>
   <div id="keys"><span class="k1"><kbd>←↑↓→</kbd>이동</span><span><kbd>Shift</kbd>달리기</span><span class="k2"><kbd>Z</kbd>가계부 던지기</span></div>
 </div>
-<div id="pad"><div id="joyZone"></div><div id="joy"><div id="knob"></div></div><div id="aimZone"></div><div id="aim"><div id="aknob"></div></div></div>
+<div id="rot"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="16" width="44" height="80" rx="8" fill="none" stroke="#ffcf3d" stroke-width="6"/><path d="M98 40a44 44 0 0 1-10 50m0 0 1-15m-1 15 15-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>폰을 가로로 돌려주세요</b></div><div id="pad"><div id="joyZone"></div><div id="joy"><div id="knob"></div></div><div id="aimZone"></div><div id="aim"><div id="aknob"></div></div></div>
 <div id="goal" role="status"><span id="gText"></span><b id="gNum"></b><button id="gSkip">건너뛰기</button></div>
 <div id="tfr" aria-hidden="true"></div>
 <div id="tut" role="dialog" aria-labelledby="tTitle"><img src="img/rabbit.webp" alt=""><div id="tBox"><b id="tName">머니</b><button id="tVoice" aria-label="머니 목소리"><i></i></button><div id="tCh"></div><h3 id="tTitle"></h3><p id="tText"></p><div id="tChips"></div><div id="tBtns"><button id="tSkip"></button><button id="tBack">이전</button><button id="tNext">다음</button></div></div></div>
