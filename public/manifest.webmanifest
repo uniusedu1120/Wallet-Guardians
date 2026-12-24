@@ -1,0 +1,19 @@
+{
+  "name": "WALLET GUARDIANS",
+  "short_name": "지갑수호대",
+  "description": "친구들과 함께 지갑을 지키는 3D 금융교육 게임",
+  "lang": "ko",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0c2433",
+  "theme_color": "#0c2433",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
